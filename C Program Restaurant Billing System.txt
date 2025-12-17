@@ -1,0 +1,111 @@
+C Program: Restaurant Billing System
+
+
+
+
+#include <stdio.h>
+
+#define MAX_ITEMS 5   // Number of items in the restaurant
+
+// Function to display menu
+void displayMenu(char items[][20], int prices[]) {
+    printf("\n------ MENU ------\n");
+    for (int i = 0; i < MAX_ITEMS; i++) {
+        printf("%d. %s - Rs %d\n", i + 1, items[i], prices[i]);
+    }
+    printf("------------------\n");
+}
+
+int main() {
+    char items[MAX_ITEMS][20] = {"Pizza", "Burger", "Pasta", "Sandwich", "Coffee"};
+    int prices[MAX_ITEMS] = {250, 150, 200, 120, 100};
+    int choice, quantity, total = 0;
+    char more;
+
+    printf("=== Welcome to Simple Restaurant Billing System ===\n");
+
+    do {
+        displayMenu(items, prices);
+
+        printf("Enter item number (1-%d): ", MAX_ITEMS);
+        scanf("%d", &choice);
+
+        if (choice < 1 || choice > MAX_ITEMS) {
+            printf("Invalid choice! Please try again.\n");
+            continue;
+        }
+
+        printf("Enter quantity: ");
+        scanf("%d", &quantity);
+
+        total += prices[choice - 1] * quantity;
+        printf("Added %d x %s to your order. Current total = Rs %d\n",
+               quantity, items[choice - 1], total);
+
+        printf("Do you want to order more? (y/n): ");
+        scanf(" %c", &more);
+
+    } while (more == 'y' || more == 'Y');
+
+    printf("\n=== Final Bill ===\n");
+    printf("Total Amount = Rs %d\n", total);
+    printf("Thank you for dining with us!\n");
+
+    return 0;
+}
+
+
+
+
+
+
+Key Concepts Used
+- Arrays → Store item names and prices.
+- Loops (do-while) → Allow multiple orders until the user says no.
+- Conditionals (if) → Validate item choice.
+- Functions → displayMenu() keeps code clean.
+
+
+
+
+
+=== Welcome to Simple Restaurant Billing System ===
+
+------ MENU ------
+1. Pizza - Rs 250
+2. Burger - Rs 150
+3. Pasta - Rs 200
+4. Sandwich - Rs 120
+5. Coffee - Rs 100
+------------------
+Enter item number (1-5): 1
+Enter quantity: 2
+Added 2 x Pizza to your order. Current total = Rs 500
+Do you want to order more? (y/n): y
+
+Enter item number (1-5): 5
+Enter quantity: 1
+Added 1 x Coffee to your order. Current total = Rs 600
+Do you want to order more? (y/n): n
+
+=== Final Bill ===
+Total Amount = Rs 600
+Thank you for dining with us!
+
+
+
+
+
+- Discounts or GST calculation
+- Printing itemized bills
+- Using structures (struct) for items
+
+
+
+
+
+
+
+
+
+
